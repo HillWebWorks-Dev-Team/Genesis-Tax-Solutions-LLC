@@ -55,6 +55,37 @@ function pick(
   return typeof value === "string" && value.trim() ? value : fallback;
 }
 
+const STALE_ABOUT_HEADLINE =
+  "A client-first approach to tax and notary support";
+const STALE_ABOUT_BODY_PREFIX =
+  "Genesis Tax Solutions LLC, operating as Genesis Tax";
+
+function catalogDefault(key: string) {
+  return contentFields.find((field) => field.key === key)?.defaultValue ?? "";
+}
+
+function replaceStaleAboutCopy(map: Record<string, string>) {
+  const headline = map.about_headline?.trim() ?? "";
+  const body = map.about_body?.trim() ?? "";
+  if (
+    headline !== STALE_ABOUT_HEADLINE &&
+    !body.startsWith(STALE_ABOUT_BODY_PREFIX)
+  ) {
+    return map;
+  }
+
+  return {
+    ...map,
+    about_headline:
+      headline === STALE_ABOUT_HEADLINE
+        ? catalogDefault("about_headline")
+        : map.about_headline,
+    about_body: body.startsWith(STALE_ABOUT_BODY_PREFIX)
+      ? catalogDefault("about_body")
+      : map.about_body,
+  };
+}
+
 function publicLink(href: string) {
   if (href === "/book-appointment" || href === "/book-appointment/") {
     return "/contact/";
@@ -72,9 +103,9 @@ export async function getContentMap() {
 
   try {
     const rows = await prisma.siteSetting.findMany();
-    return { ...defaults, ...valueMap(rows) };
+    return replaceStaleAboutCopy({ ...defaults, ...valueMap(rows) });
   } catch {
-    return defaults;
+    return replaceStaleAboutCopy(defaults);
   }
 }
 
@@ -118,7 +149,7 @@ export async function getPublicContent(): Promise<PublicContent> {
     aboutHeadline: pick(
       map,
       "about_headline",
-      "A client-first approach to tax and notary support",
+      catalogDefault("about_headline"),
     ),
     aboutBody: pick(map, "about_body", ""),
     aboutTeaser: pick(map, "about_teaser", ""),
