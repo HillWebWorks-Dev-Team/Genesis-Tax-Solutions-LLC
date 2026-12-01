@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { LoadingModal } from "@/components/ui/LoadingModal";
 import {
@@ -44,14 +44,20 @@ function LineField({
 export function SubscribeForm({
   className,
   variant = "lines",
+  onSubmitted,
 }: {
   className?: string;
   variant?: "lines" | "popup";
+  onSubmitted?: () => void;
 }) {
   const [state, formAction, pending] = useActionState(
     submitSubscribeAction,
     initial,
   );
+
+  useEffect(() => {
+    if (state.ok) onSubmitted?.();
+  }, [state.ok, onSubmitted]);
 
   return (
     <form action={formAction} className={className}>

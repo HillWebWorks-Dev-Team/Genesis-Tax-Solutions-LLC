@@ -29,7 +29,7 @@ export default async function HomePage() {
     url: "https://gtsnotarytax.com",
     telephone: content.phoneDisplay,
     email: content.email,
-    image: "https://gtsnotarytax.com/images/imgwithdog.jpg",
+    image: "https://gtsnotarytax.com/images/logo.png",
     address: {
       "@type": "PostalAddress",
       streetAddress: content.address.line1,
@@ -51,7 +51,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero imageSrc={content.homeHeroImage || undefined} />
+      <Hero />
       <PromoBanner content={content} />
       <Services />
       <AboutTeaser />

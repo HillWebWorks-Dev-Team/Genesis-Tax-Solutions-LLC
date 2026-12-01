@@ -31,7 +31,6 @@ export type PublicContent = {
   aboutHeadline: string;
   aboutBody: string;
   aboutTeaser: string;
-  homeHeroImage: string;
   aboutPortraitImage: string;
   services: Array<{
     slug: string;
@@ -123,7 +122,6 @@ export async function getPublicContent(): Promise<PublicContent> {
     ),
     aboutBody: pick(map, "about_body", ""),
     aboutTeaser: pick(map, "about_teaser", ""),
-    homeHeroImage: pick(map, "home_hero_image", ""),
     aboutPortraitImage: pick(map, "about_portrait_image", ""),
     services: siteConfig.services.map((service) => ({
       slug: service.slug,

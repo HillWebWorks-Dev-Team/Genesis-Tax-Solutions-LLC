@@ -1,18 +1,51 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useId, useState } from "react";
 import { X } from "lucide-react";
 import { SubscribeForm } from "@/components/signup/SubscribeForm";
 
+const SUBMITTED_KEY = "gts-signup-submitted";
+const DISMISSED_KEY = "gts-signup-dismissed";
+export const OPEN_SIGNUP_EVENT = "gts-open-signup";
+
+function stored(storage: Storage, key: string) {
+  try {
+    return storage.getItem(key) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function store(storage: Storage, key: string) {
+  try {
+    storage.setItem(key, "1");
+  } catch {
+    // Private browsing can block storage; the popup still works for this view.
+  }
+}
+
 export function SignupPopup() {
-  const pathname = usePathname();
   const titleId = useId();
   const [open, setOpen] = useState(false);
 
+  const markSubmitted = useCallback(() => {
+    store(localStorage, SUBMITTED_KEY);
+  }, []);
+
   useEffect(() => {
+    if (stored(localStorage, SUBMITTED_KEY)) return;
+    if (stored(sessionStorage, DISMISSED_KEY)) return;
     setOpen(true);
-  }, [pathname]);
+  }, []);
+
+  useEffect(() => {
+    function openFromNav() {
+      setOpen(true);
+    }
+
+    window.addEventListener(OPEN_SIGNUP_EVENT, openFromNav);
+    return () => window.removeEventListener(OPEN_SIGNUP_EVENT, openFromNav);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -21,7 +54,9 @@ export function SignupPopup() {
     document.body.style.overflow = "hidden";
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      store(sessionStorage, DISMISSED_KEY);
+      setOpen(false);
     }
 
     document.addEventListener("keydown", onKeyDown);
@@ -39,7 +74,10 @@ export function SignupPopup() {
         type="button"
         aria-label="Close signup"
         className="absolute inset-0 bg-brand-navy/70"
-        onClick={() => setOpen(false)}
+        onClick={() => {
+          store(sessionStorage, DISMISSED_KEY);
+          setOpen(false);
+        }}
       />
       <div
         role="dialog"
@@ -49,7 +87,10 @@ export function SignupPopup() {
       >
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            store(sessionStorage, DISMISSED_KEY);
+            setOpen(false);
+          }}
           className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-navy hover:bg-brand-ivory"
           aria-label="Close"
         >
@@ -61,7 +102,11 @@ export function SignupPopup() {
         >
           Join email list
         </h2>
-        <SubscribeForm variant="popup" className="mt-5" />
+        <SubscribeForm
+          variant="popup"
+          className="mt-5"
+          onSubmitted={markSubmitted}
+        />
       </div>
     </div>
   );

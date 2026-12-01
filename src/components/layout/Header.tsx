@@ -5,9 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { OPEN_SIGNUP_EVENT } from "@/components/signup/SignupPopup";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+function openSignup() {
+  window.dispatchEvent(new Event(OPEN_SIGNUP_EVENT));
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -62,6 +67,19 @@ export function Header() {
                       </ul>
                     </div>
                   </div>
+                );
+              }
+
+              if (item.href === "/contact/") {
+                return (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={openSignup}
+                    className="rounded-full px-3.5 py-2 text-sm font-medium text-brand-navy/85 transition-colors hover:bg-brand-ivory hover:text-brand-navy"
+                  >
+                    {item.label}
+                  </button>
                 );
               }
 
@@ -146,6 +164,22 @@ export function Header() {
                     </ul>
                   ) : null}
                 </div>
+              );
+            }
+
+            if (item.href === "/contact/") {
+              return (
+                <button
+                  key={item.href}
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    openSignup();
+                  }}
+                  className="rounded-xl px-4 py-3.5 text-left text-base font-medium text-brand-navy hover:bg-brand-ivory hover:text-brand-pink"
+                >
+                  {item.label}
+                </button>
               );
             }
 

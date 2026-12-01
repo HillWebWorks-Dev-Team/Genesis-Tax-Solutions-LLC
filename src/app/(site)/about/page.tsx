@@ -26,7 +26,7 @@ export default async function AboutPage() {
       <PageHero
         eyebrow="About"
         title={`Meet ${content.ownerName}`}
-        description={`${content.ownerTitle} serving individuals, families, and small businesses from Jacksonville, FL.`}
+        description={content.ownerTitle}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About" },
@@ -53,7 +53,18 @@ export default async function AboutPage() {
             </h2>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-brand-slate sm:mt-6 sm:space-y-5 sm:text-lg">
               {paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                <p
+                  key={paragraph.slice(0, 48)}
+                  className={
+                    paragraph.startsWith("“")
+                      ? "border-l-2 border-brand-gold pl-4 italic text-brand-navy"
+                      : paragraph.startsWith("—")
+                        ? "font-medium text-brand-navy"
+                        : undefined
+                  }
+                >
+                  {paragraph}
+                </p>
               ))}
             </div>
 

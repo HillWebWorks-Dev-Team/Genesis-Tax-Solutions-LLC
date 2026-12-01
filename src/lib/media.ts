@@ -15,10 +15,6 @@ export const media = {
     src: "/images/footer-logo.png",
     alt: "Genesis Tax Solutions LLC footer logo",
   },
-  heroPortrait: {
-    src: "/images/imgwithdog.jpg",
-    alt: "Maxcieen Telford seated with her dog",
-  },
   aboutPortrait: {
     src: "/images/IMG_7539.png",
     alt: "Professional portrait of Maxcieen Telford",

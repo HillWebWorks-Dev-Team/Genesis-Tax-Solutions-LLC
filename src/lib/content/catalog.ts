@@ -125,7 +125,7 @@ export const contentFields: ContentField[] = [
     key: "about_headline",
     label: "About headline",
     section: "about",
-    defaultValue: "A client-first approach to tax and notary support",
+    defaultValue: "Experience You Can Trust. Service You Deserve.",
   },
   {
     key: "about_body",
@@ -133,7 +133,7 @@ export const contentFields: ContentField[] = [
     section: "about",
     rows: 8,
     defaultValue:
-      "Genesis Tax Solutions LLC, operating as Genesis Tax & Notary Solutions, helps individuals, families, and small businesses with tax preparation and notary services.\n\nThe focus is simple: clear communication, organized filing support, and practical guidance you can act on, whether you need seasonal filing help or assistance understanding an IRS notice.\n\nBased in Jacksonville, Florida, we offer in-person and virtual options designed around convenience.",
+      "With over 20 years of experience in tax preparation and 10 years of experience in notary services, Maxcieen Telford is the driving force behind Genesis Tax & Notary Solutions.\n\nHer passion for helping others, commitment to integrity, and dedication to financial education are the foundation of her business. She believes that tax preparation should be more than an annual transaction—it should be an opportunity to educate, empower, and position individuals, families, and business owners for greater financial success.\n\nMaxcieen specializes in individual and small business tax preparation, self-employment income, rental property taxation, prior-year and amended tax returns, IRS correspondence, audit assistance, and penalty abatement assistance. She also provides professional, mobile, and remote online notary services.\n\nBased in Jacksonville, Florida, Genesis Tax & Notary Solutions proudly serves tax clients nationwide, including those in New York and Connecticut, where Maxcieen is registered to prepare tax returns. Through convenient virtual services, clients receive personalized, professional assistance regardless of their location.\n\nBeyond her professional accomplishments, Maxcieen is a devoted wife, mother, grandmother, and entrepreneur who understands the importance of financial stability, family, and building a lasting legacy. She brings those same values into every client relationship.\n\nHer mission is simple: to provide accurate, reliable, and affordable services while building lasting relationships based on trust, transparency, and exceptional customer care.\n\nAt Genesis Tax & Notary Solutions, you are not just a number—you are a valued client whose financial well-being matters.\n\n“My goal is not simply to prepare your taxes, but to help you understand your finances, make informed decisions, and move forward with confidence.”\n\n— Maxcieen M. Telford, CEO",
   },
   {
     key: "about_teaser",
@@ -226,14 +226,6 @@ export const contentFields: ContentField[] = [
     rows: 5,
     defaultValue:
       "Received an IRS notice? We help you understand what it means, what documents matter, and what practical next steps look like so you can respond with clarity.",
-  },
-  {
-    key: "home_hero_image",
-    label: "Homepage hero image override",
-    section: "media",
-    type: "image",
-    defaultValue: "",
-    hint: "Leave blank to keep the current branded hero image.",
   },
   {
     key: "about_portrait_image",

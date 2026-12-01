@@ -1,8 +1,6 @@
-import Image from "next/image";
 import { Coins, MapPinned, Smartphone } from "lucide-react";
 import { SocialLinks } from "@/components/brand/SocialLinks";
 import { Container } from "@/components/ui/Container";
-import { media } from "@/lib/media";
 import { siteConfig } from "@/lib/site-config";
 
 const highlights = [
@@ -13,7 +11,7 @@ const highlights = [
 
 function HeroIntro() {
   return (
-    <div className="relative z-10 mx-auto max-w-xl text-center lg:mx-0 lg:max-w-[34rem] lg:text-left xl:max-w-[38rem]">
+    <div className="relative z-10 mx-auto max-w-3xl text-center">
       <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-brand-gold sm:mb-4 sm:text-[0.68rem] sm:tracking-[0.28em]">
         {siteConfig.legalName}
       </p>
@@ -31,7 +29,7 @@ function HeroIntro() {
 
 function HeroSummary() {
   return (
-    <p className="mx-auto max-w-xl text-center text-sm leading-relaxed text-white/85 sm:text-base lg:mx-0 lg:max-w-[32rem] lg:text-left">
+    <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-white/85 sm:text-base">
       Trusted, accurate, and convenient tax and notary solutions for
       individuals, families, and businesses, with personalized service and
       year-round support.
@@ -41,8 +39,8 @@ function HeroSummary() {
 
 function HeroMeta() {
   return (
-    <div className="relative z-10 mx-auto max-w-xl lg:mx-0 lg:max-w-[34rem] xl:max-w-[38rem]">
-      <ul className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-7 sm:gap-y-4 lg:justify-start">
+    <div className="relative z-10 mx-auto max-w-3xl">
+      <ul className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-7 sm:gap-y-4">
         {highlights.map(({ label, Icon }) => (
           <li
             key={label}
@@ -59,47 +57,10 @@ function HeroMeta() {
       </ul>
 
       <SocialLinks
-        className="mt-5 justify-center gap-2.5 sm:mt-7 sm:gap-3.5 lg:justify-start [&_a]:h-10 [&_a]:w-10 sm:[&_a]:h-12 sm:[&_a]:w-12 md:[&_a]:h-14 md:[&_a]:w-14"
+        className="mt-5 justify-center gap-2.5 sm:mt-7 sm:gap-3.5 [&_a]:h-10 [&_a]:w-10 sm:[&_a]:h-12 sm:[&_a]:w-12 md:[&_a]:h-14 md:[&_a]:w-14"
         iconClassName="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6"
         tone="light"
       />
-    </div>
-  );
-}
-
-function HeroPortrait({ imageSrc }: { imageSrc?: string }) {
-  const src = imageSrc || media.heroPortrait.src;
-
-  return (
-    <div className="relative mx-auto w-full max-w-[18rem] sm:max-w-[24rem] lg:max-w-none">
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-[40%] h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,155,85,0.45)_0%,rgba(233,30,130,0.12)_42%,transparent_70%)] blur-2xl"
-      />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-[46%] hidden h-[86%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-gold/50 shadow-[0_0_60px_rgba(201,155,85,0.2)] sm:block"
-      />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-[46%] hidden h-[94%] w-[94%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-gold/25 sm:block"
-      />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-[46%] hidden h-[102%] w-[102%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-pink/15 sm:block"
-      />
-
-      <div className="relative overflow-hidden rounded-[1.25rem] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:rounded-[1.75rem]">
-        <Image
-          src={src}
-          alt={media.heroPortrait.alt}
-          width={1086}
-          height={1448}
-          priority
-          className="h-auto w-full object-contain"
-          sizes="(max-width: 640px) 72vw, (max-width: 1024px) 85vw, 44vw"
-        />
-      </div>
     </div>
   );
 }
@@ -115,27 +76,15 @@ function HeroAtmosphere() {
   );
 }
 
-export function Hero({ imageSrc }: { imageSrc?: string } = {}) {
+export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-brand-navy text-white">
       <HeroAtmosphere />
 
-      <Container className="relative grid items-center gap-5 py-8 sm:gap-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto_auto] lg:gap-x-8 lg:gap-y-8 lg:py-16 xl:gap-x-10">
-        <div className="order-1 lg:col-start-1 lg:row-start-1">
-          <HeroIntro />
-        </div>
-
-        <div className="order-2 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <HeroPortrait imageSrc={imageSrc} />
-        </div>
-
-        <div className="order-3 lg:col-start-1 lg:row-start-2">
-          <HeroSummary />
-        </div>
-
-        <div className="order-4 lg:col-start-1 lg:row-start-3">
-          <HeroMeta />
-        </div>
+      <Container className="relative flex max-w-3xl flex-col items-center gap-6 py-14 text-center sm:gap-8 sm:py-20">
+        <HeroIntro />
+        <HeroSummary />
+        <HeroMeta />
       </Container>
     </section>
   );
