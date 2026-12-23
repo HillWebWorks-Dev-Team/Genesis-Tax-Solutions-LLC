@@ -12,6 +12,8 @@ export const siteConfig = {
   ownerTitle: "Tax Professional & Notary Public",
   phoneDisplay: "(904) 930-8065",
   phoneTel: "+19049308065",
+  textDisplay: "(904) 423-7834",
+  textTel: "+19044237834",
   faxDisplay: "(904) 664-8180",
   email: "gtsolutions@pm.me",
   notifyEmail: "gtsolutions@protonmail.com",

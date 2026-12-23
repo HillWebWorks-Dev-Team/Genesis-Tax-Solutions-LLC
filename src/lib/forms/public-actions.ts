@@ -26,6 +26,7 @@ const subscribeSchema = z
     email: z.string().email().optional().or(z.literal("")),
     phone: z.string().max(40).optional().or(z.literal("")),
     preferences: z.array(z.string()).optional(),
+    smsConsent: z.boolean().optional(),
   })
   .superRefine((data, ctx) => {
     if (!data.email?.trim() && !data.phone?.trim()) {
@@ -50,6 +51,7 @@ export async function submitSubscribeAction(
     email: String(formData.get("email") || ""),
     phone: String(formData.get("phone") || ""),
     preferences,
+    smsConsent: formData.get("smsConsent") === "on",
   });
 
   if (!parsed.success) {
@@ -97,7 +99,7 @@ export async function submitSubscribeAction(
     email,
     phone,
     emailOptIn: Boolean(email),
-    smsOptIn: Boolean(phone),
+    smsOptIn: Boolean(phone) && parsed.data.smsConsent === true,
     preferences: JSON.stringify(parsed.data.preferences || []),
     status: "active",
     customerId: customer.id,

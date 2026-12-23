@@ -53,6 +53,13 @@ export default async function HomePage() {
       />
       <Hero />
       <PromoBanner content={content} />
+      {content.easyAdvanceEnabled ? (
+        <section className="bg-brand-navy py-8 text-white">
+          <div className="mx-auto max-w-3xl px-4 text-center text-sm leading-relaxed">
+            {content.easyAdvanceText}
+          </div>
+        </section>
+      ) : null}
       <Services />
       <AboutTeaser />
       <OfficeMap content={content} />

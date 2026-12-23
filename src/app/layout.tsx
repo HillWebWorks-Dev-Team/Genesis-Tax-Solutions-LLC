@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Great_Vibes, Playfair_Display, Source_Sans_3 } from "next/font/google";
+import { getContentMap } from "@/lib/content/public-content";
 import { GlobalLoadingProvider } from "@/components/ui/GlobalLoading";
 import { LoadingModal } from "@/components/ui/LoadingModal";
 import { siteConfig } from "@/lib/site-config";
@@ -25,7 +27,17 @@ const script = Great_Vibes({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const map = await getContentMap();
+  const google = map.google_site_verification?.trim();
+
+  return {
+    ...metadata,
+    verification: google ? { google } : undefined,
+  };
+}
+
+const metadata: Metadata = {
   metadataBase: new URL("https://gtsnotarytax.com"),
   title: {
     default: `${siteConfig.brandName} | Jacksonville, FL`,
@@ -65,6 +77,7 @@ export default function RootLayout({
         <Suspense fallback={<LoadingModal label="Loading" />}>
           <GlobalLoadingProvider>{children}</GlobalLoadingProvider>
         </Suspense>
+        <Analytics />
       </body>
     </html>
   );

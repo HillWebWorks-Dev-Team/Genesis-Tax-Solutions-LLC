@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/book-appointment",
-        destination: "/contact/",
+        destination: "/contact/#appointment",
         permanent: false,
       },
     ];

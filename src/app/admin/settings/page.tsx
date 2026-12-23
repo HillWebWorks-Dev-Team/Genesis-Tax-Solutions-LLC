@@ -1,3 +1,4 @@
+import { AccessCodeForm } from "@/components/admin/AccessCodeForm";
 import { getAdminById } from "@/lib/auth/admin";
 import { getSession } from "@/lib/auth/session";
 
@@ -38,10 +39,19 @@ export default async function AdminSettingsPage() {
               Access
             </dt>
             <dd className="mt-1 text-brand-slate">
-              Use the access code from your environment settings to sign in.
+              Sign in with the admin access code. You can change that code below.
             </dd>
           </div>
         </dl>
+      </div>
+
+      <div className="max-w-lg border border-brand-navy/10 bg-white p-6">
+        <h3 className="font-display text-xl text-brand-navy">Access code</h3>
+        <p className="mt-2 text-sm text-brand-slate">
+          Choose a new code after you sign in. The previous code stops working
+          once the new one is saved.
+        </p>
+        <AccessCodeForm />
       </div>
     </div>
   );

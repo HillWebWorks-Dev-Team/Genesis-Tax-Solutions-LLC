@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Mail, Mailbox, MapPin, Phone, Printer } from "lucide-react";
 import { SocialLinks } from "@/components/brand/SocialLinks";
+import { AppointmentActions } from "@/components/content/AppointmentActions";
 import { PageHero } from "@/components/content/PageHero";
+import { AppointmentInquiry } from "@/components/home/AppointmentInquiry";
 import { Container } from "@/components/ui/Container";
 import { getPublicContent } from "@/lib/content/public-content";
 
@@ -22,10 +24,16 @@ export default async function ContactPage() {
     note?: string;
   }> = [
     {
-      label: "Phone",
+      label: "Office",
       icon: Phone,
       value: content.phoneDisplay,
       href: `tel:${content.phoneTel}`,
+    },
+    {
+      label: "Cell / Text",
+      icon: Phone,
+      value: content.textDisplay,
+      href: `sms:${content.textTel}`,
     },
     {
       label: "Fax",
@@ -39,7 +47,12 @@ export default async function ContactPage() {
       href: `mailto:${content.email}`,
     },
     {
-      label: "Office",
+      label: "Office hours",
+      icon: MapPin,
+      value: content.officeHours,
+    },
+    {
+      label: "Visit",
       icon: MapPin,
       value: `${content.address.line1}, ${content.address.line2}`,
       note: content.address.note,
@@ -107,6 +120,15 @@ export default async function ContactPage() {
               );
             })}
           </ul>
+
+          <div className="mt-6">
+            <AppointmentActions
+              squareBookingUrl={content.squareBookingUrl}
+              appointmentNote={content.appointmentNote}
+              requestHref="#appointment"
+            />
+          </div>
+          <AppointmentInquiry />
 
           <div className="mt-8 border border-brand-navy/10 px-4 py-5 sm:px-6">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-navy/45">

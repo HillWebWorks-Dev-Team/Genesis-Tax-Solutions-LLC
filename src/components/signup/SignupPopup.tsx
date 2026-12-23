@@ -8,14 +8,6 @@ const SUBMITTED_KEY = "gts-signup-submitted";
 const DISMISSED_KEY = "gts-signup-dismissed";
 export const OPEN_SIGNUP_EVENT = "gts-open-signup";
 
-function stored(storage: Storage, key: string) {
-  try {
-    return storage.getItem(key) === "1";
-  } catch {
-    return false;
-  }
-}
-
 function store(storage: Storage, key: string) {
   try {
     storage.setItem(key, "1");
@@ -30,12 +22,6 @@ export function SignupPopup() {
 
   const markSubmitted = useCallback(() => {
     store(localStorage, SUBMITTED_KEY);
-  }, []);
-
-  useEffect(() => {
-    if (stored(localStorage, SUBMITTED_KEY)) return;
-    if (stored(sessionStorage, DISMISSED_KEY)) return;
-    setOpen(true);
   }, []);
 
   useEffect(() => {

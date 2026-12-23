@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Mail } from "lucide-react";
+import { AppointmentActions } from "@/components/content/AppointmentActions";
 import { PageHero } from "@/components/content/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -47,10 +48,16 @@ export async function ServicePage({
                 </li>
               ))}
             </ul>
-            <Button href="/contact/" size="lg">
-              <Mail className="h-4 w-4" aria-hidden />
-              Contact Us
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button href="/contact/" size="lg">
+                <Mail className="h-4 w-4" aria-hidden />
+                Contact Us
+              </Button>
+            </div>
+            <AppointmentActions
+              squareBookingUrl={content.squareBookingUrl}
+              appointmentNote={content.appointmentNote}
+            />
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-brand-navy/8 bg-brand-navy shadow-[0_20px_50px_-24px_rgba(7,27,58,0.45)]">

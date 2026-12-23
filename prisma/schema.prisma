@@ -145,3 +145,37 @@ model AuditLog {
 
   @@index([createdAt])
 }
+
+model SiteDocument {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String   @default("")
+  category    String   @default("Forms")
+  note        String   @default("")
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(false)
+  fileName    String   @default("")
+  mimeType    String   @default("application/pdf")
+  fileSize    Int      @default(0)
+  fileData    Bytes?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+  @@index([category])
+}
+
+model AskBustaIssue {
+  id             String   @id @default(cuid())
+  issueKey       String   @unique
+  question       String
+  correctAnswer  String
+  explanation    String
+  irsUrl         String   @default("")
+  published      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([published])
+}

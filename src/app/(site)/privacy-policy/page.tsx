@@ -45,6 +45,24 @@ export default function PrivacyPolicyPage() {
           rates may apply. Reply STOP to unsubscribe and HELP for help. Consent
           is not a condition of purchasing any goods or services.
         </p>
+        <h2>Forms and downloads</h2>
+        <p>
+          The website offers blank forms for download. Do not upload completed
+          tax documents, Social Security numbers, or other sensitive records
+          through the public website.
+        </p>
+        <h2>Newsletter and text messages</h2>
+        <p>
+          Email newsletter signup and optional SMS marketing consent are
+          separate. A newsletter subscription does not enroll you in text
+          messages.
+        </p>
+        <h2>Ask Busta</h2>
+        <p>
+          Ask Busta answers newsletter questions. Do not include confidential
+          documents or sensitive personal information when you email or text the
+          office.
+        </p>
         <h2>Contact</h2>
         <p>
           Questions about privacy:{" "}

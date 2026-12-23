@@ -25,6 +25,7 @@ const highlights = [
 export function ReferralPromo() {
   return (
     <section
+      id="referral"
       className="bg-white py-12 sm:py-20"
       aria-labelledby="referral-heading"
     >

@@ -1,6 +1,8 @@
 import { Coins, MapPinned, Smartphone } from "lucide-react";
 import { SocialLinks } from "@/components/brand/SocialLinks";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { getPublicContent } from "@/lib/content/public-content";
 import { siteConfig } from "@/lib/site-config";
 
 const highlights = [
@@ -76,7 +78,9 @@ function HeroAtmosphere() {
   );
 }
 
-export function Hero() {
+export async function Hero() {
+  const content = await getPublicContent();
+
   return (
     <section className="relative isolate overflow-hidden bg-brand-navy text-white">
       <HeroAtmosphere />
@@ -84,6 +88,15 @@ export function Hero() {
       <Container className="relative flex max-w-3xl flex-col items-center gap-6 py-14 text-center sm:gap-8 sm:py-20">
         <HeroIntro />
         <HeroSummary />
+        {content.squareBookingUrl ? (
+          <Button href={content.squareBookingUrl} external size="lg">
+            Book Your Appointment
+          </Button>
+        ) : (
+          <Button href="#appointment" size="lg">
+            Request an appointment
+          </Button>
+        )}
         <HeroMeta />
       </Container>
     </section>

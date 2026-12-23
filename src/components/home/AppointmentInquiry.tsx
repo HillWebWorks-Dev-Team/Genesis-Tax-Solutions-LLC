@@ -42,7 +42,10 @@ export function AppointmentInquiry() {
   }, [state]);
 
   return (
-    <div className="mt-14 border border-brand-navy/10 bg-white p-5 shadow-[0_24px_60px_-36px_rgba(7,27,58,0.35)] sm:mt-16 sm:p-8">
+    <div
+      id="appointment"
+      className="mt-14 scroll-mt-36 border border-brand-navy/10 bg-white p-5 shadow-[0_24px_60px_-36px_rgba(7,27,58,0.35)] sm:mt-16 sm:p-8"
+    >
       {pending ? <LoadingModal label="Sending your request" /> : null}
       <div className="max-w-2xl">
         <h3 className="font-display text-3xl text-brand-navy sm:text-4xl">

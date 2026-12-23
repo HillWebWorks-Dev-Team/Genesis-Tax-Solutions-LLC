@@ -3,7 +3,15 @@ import { siteConfig } from "@/lib/site-config";
 export type ContentField = {
   key: string;
   label: string;
-  section: "business" | "banners" | "about" | "services" | "media";
+  section:
+    | "business"
+    | "banners"
+    | "about"
+    | "services"
+    | "media"
+    | "resources"
+    | "booking"
+    | "visibility";
   rows?: number;
   hint?: string;
   defaultValue: string;
@@ -71,6 +79,19 @@ export const contentFields: ContentField[] = [
     label: "Fax display",
     section: "business",
     defaultValue: siteConfig.faxDisplay,
+  },
+  {
+    key: "text_display",
+    label: "Cell / text number",
+    section: "business",
+    defaultValue: siteConfig.textDisplay,
+  },
+  {
+    key: "office_hours",
+    label: "Office hours",
+    section: "business",
+    rows: 3,
+    defaultValue: "Call or text the office for current hours and availability.",
   },
   {
     key: "email",
@@ -228,6 +249,84 @@ export const contentFields: ContentField[] = [
       "Received an IRS notice? We help you understand what it means, what documents matter, and what practical next steps look like so you can respond with clarity.",
   },
   {
+    key: "tax_reminders",
+    label: "Tax reminders and important dates",
+    section: "resources",
+    rows: 5,
+    defaultValue:
+      "Watch this page for filing-season reminders and important tax dates.",
+  },
+  {
+    key: "faq_body",
+    label: "Frequently asked questions",
+    section: "resources",
+    rows: 6,
+    defaultValue:
+      "Appointments are preferred, not required. Call or text the office with tax, notary, or scheduling questions.",
+  },
+  {
+    key: "referral_details",
+    label: "Referral program details",
+    section: "resources",
+    rows: 4,
+    defaultValue:
+      "Ask the office for current client referral program details.",
+  },
+  {
+    key: "newsletter_archive",
+    label: "Newsletter archive",
+    section: "resources",
+    rows: 4,
+    defaultValue:
+      "The Genesis Connection is the monthly newsletter. Past editions will be listed here.",
+  },
+  {
+    key: "external_links",
+    label: "External resource links",
+    section: "resources",
+    rows: 4,
+    defaultValue: "IRS|https://www.irs.gov/",
+    hint: "One link per line, written as Label|https://example.com",
+  },
+  {
+    key: "square_booking_url",
+    label: "Square booking link",
+    section: "booking",
+    defaultValue: "",
+    hint: "Leave blank until the public Square booking link is ready. Until then, clients use the appointment request form. Keep that form until Square booking is verified.",
+  },
+  {
+    key: "appointment_note",
+    label: "Appointment note",
+    section: "booking",
+    rows: 3,
+    defaultValue:
+      "Appointments are preferred, not required. To ensure every client receives our undivided attention and quality service, appointments are strongly encouraged.",
+  },
+  {
+    key: "easy_advance_enabled",
+    label: "Publish Easy Advance announcement",
+    section: "booking",
+    type: "toggle",
+    defaultValue: "false",
+    hint: "Leave off until Republic Bank participation is approved and you authorize publication.",
+  },
+  {
+    key: "easy_advance_text",
+    label: "Easy Advance announcement text",
+    section: "booking",
+    rows: 3,
+    defaultValue:
+      "Refund advance information will be posted here only after final approval.",
+  },
+  {
+    key: "google_site_verification",
+    label: "Google Search Console verification code",
+    section: "visibility",
+    defaultValue: "",
+    hint: "Paste only the content value from the Google verification meta tag.",
+  },
+  {
     key: "about_portrait_image",
     label: "About portrait image override",
     section: "media",
@@ -243,6 +342,9 @@ export const contentSections = [
   { id: "about", label: "About copy" },
   { id: "services", label: "Services" },
   { id: "media", label: "Images" },
+  { id: "resources", label: "Resources" },
+  { id: "booking", label: "Appointments & announcements" },
+  { id: "visibility", label: "Google visibility" },
 ] as const;
 
 export function phoneTelFromDisplay(display: string) {

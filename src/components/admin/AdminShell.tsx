@@ -16,7 +16,11 @@ const nav = [
   { href: "/admin/customers/", label: "Customers" },
   { href: "/admin/subscribers/", label: "Subscribers" },
   { href: "/admin/content/", label: "Website" },
+  { href: "/admin/documents/", label: "Documents" },
+  { href: "/admin/ask-busta/", label: "Ask Busta" },
   { href: "/admin/campaigns/", label: "Campaigns" },
+  { href: "/admin/visibility/", label: "Visibility" },
+  { href: "/admin/help/", label: "Help" },
   { href: "/admin/settings/", label: "Settings" },
 ];
 

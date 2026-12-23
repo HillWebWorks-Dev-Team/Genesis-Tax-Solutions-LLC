@@ -16,7 +16,19 @@ export type PublicContent = {
   phoneDisplay: string;
   phoneTel: string;
   faxDisplay: string;
+  textDisplay: string;
+  textTel: string;
+  officeHours: string;
   email: string;
+  taxReminders: string;
+  faqBody: string;
+  referralDetails: string;
+  newsletterArchive: string;
+  externalLinks: Array<{ label: string; href: string }>;
+  squareBookingUrl: string;
+  appointmentNote: string;
+  easyAdvanceEnabled: boolean;
+  easyAdvanceText: string;
   address: {
     line1: string;
     line2: string;
@@ -134,7 +146,49 @@ export async function getPublicContent(): Promise<PublicContent> {
       pick(map, "phone_display", siteConfig.phoneDisplay),
     ),
     faxDisplay: pick(map, "fax_display", siteConfig.faxDisplay),
+    textDisplay: pick(map, "text_display", siteConfig.textDisplay),
+    textTel: phoneTelFromDisplay(
+      pick(map, "text_display", siteConfig.textDisplay),
+    ),
+    officeHours: pick(
+      map,
+      "office_hours",
+      "Call or text the office for current hours and availability.",
+    ),
     email: pick(map, "email", siteConfig.email),
+    taxReminders: pick(map, "tax_reminders", catalogDefault("tax_reminders")),
+    faqBody: pick(map, "faq_body", catalogDefault("faq_body")),
+    referralDetails: pick(
+      map,
+      "referral_details",
+      catalogDefault("referral_details"),
+    ),
+    newsletterArchive: pick(
+      map,
+      "newsletter_archive",
+      catalogDefault("newsletter_archive"),
+    ),
+    externalLinks: pick(map, "external_links", catalogDefault("external_links"))
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [label, href] = line.split("|").map((part) => part.trim());
+        return { label: label || href, href: href || label };
+      })
+      .filter((link) => link.href.startsWith("http")),
+    squareBookingUrl: pick(map, "square_booking_url", ""),
+    appointmentNote: pick(
+      map,
+      "appointment_note",
+      catalogDefault("appointment_note"),
+    ),
+    easyAdvanceEnabled: pick(map, "easy_advance_enabled", "false") === "true",
+    easyAdvanceText: pick(
+      map,
+      "easy_advance_text",
+      catalogDefault("easy_advance_text"),
+    ),
     address: {
       line1: pick(map, "office_line1", siteConfig.address.line1),
       line2: pick(map, "office_line2", siteConfig.address.line2),

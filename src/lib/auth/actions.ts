@@ -5,7 +5,8 @@ import { z } from "zod";
 import {
   ensureAdminForAccessCodeLogin,
   getAdminAccountState,
-  isValidSetupCode,
+  isValidAdminAccessCode,
+  saveAdminAccessCode,
 } from "@/lib/auth/admin";
 import {
   clearSessionCookie,
@@ -43,7 +44,7 @@ export async function loginAdminAction(
     return { ok: false, error: "Enter the access code." };
   }
 
-  if (!isValidSetupCode(parsed.data.accessCode)) {
+  if (!(await isValidAdminAccessCode(parsed.data.accessCode))) {
     return { ok: false, error: "Invalid access code." };
   }
 
@@ -81,6 +82,36 @@ export async function setupAdminAction(
   formData: FormData,
 ): Promise<ActionResult> {
   return loginAdminAction(prev, formData);
+}
+
+export async function changeAdminAccessCodeAction(formData: FormData) {
+  const { getSession } = await import("@/lib/auth/session");
+  const session = await getSession();
+  if (!session) return { ok: false as const, error: "Sign in first." };
+
+  const current = String(formData.get("currentCode") || "");
+  const next = String(formData.get("nextCode") || "").trim();
+  const confirm = String(formData.get("confirmCode") || "").trim();
+
+  if (!(await isValidAdminAccessCode(current))) {
+    return { ok: false as const, error: "The current access code is not correct." };
+  }
+  if (next.length < 4) {
+    return { ok: false as const, error: "Use at least 4 characters." };
+  }
+  if (next !== confirm) {
+    return { ok: false as const, error: "The new access codes do not match." };
+  }
+
+  await saveAdminAccessCode(next);
+  await prisma.auditLog.create({
+    data: {
+      action: "admin.access_code_change",
+      actorId: session.sub,
+      meta: "{}",
+    },
+  });
+  return { ok: true as const };
 }
 
 export async function logoutAdminAction() {

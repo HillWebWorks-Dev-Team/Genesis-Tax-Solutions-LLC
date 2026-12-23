@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { SocialLinks } from "@/components/brand/SocialLinks";
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { Container } from "@/components/ui/Container";
 import type { PublicContent } from "@/lib/content/public-content";
 import { media } from "@/lib/media";
@@ -18,16 +19,15 @@ const quickLinks = [
 ];
 
 const resourceLinks = [
-  { label: "Tax Reminders", href: "/resources/" },
-  { label: "Forms & Documents", href: "/resources/" },
-  { label: "FAQs", href: "/resources/" },
-  { label: "Refer & Earn", href: "/resources/" },
+  { label: "Tax Reminders", href: "/resources/#reminders" },
+  { label: "Forms & Documents", href: "/resources/#forms" },
+  { label: "FAQs", href: "/resources/#faqs" },
+  { label: "Refer & Earn", href: "/resources/#referral" },
+  { label: "Ask Busta", href: "/ask-busta/" },
   { label: "Newsletter", href: "/#newsletter" },
 ];
 
 export function Footer({ content }: { content: PublicContent }) {
-  const year = 2026;
-
   return (
     <footer>
       <div className="bg-brand-navy text-white">
@@ -98,6 +98,15 @@ export function Footer({ content }: { content: PublicContent }) {
                   {content.address.line2}
                 </span>
               </li>
+              <li>
+                <a
+                  href={`mailto:${content.email}`}
+                  className="inline-flex min-h-11 items-start justify-center gap-3 transition-colors hover:text-white lg:justify-start"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
+                  <span>{content.email}</span>
+                </a>
+              </li>
               <li className="flex items-start justify-center gap-3 lg:justify-start">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
                 <span className="min-w-0 text-left">
@@ -125,7 +134,7 @@ export function Footer({ content }: { content: PublicContent }) {
       <div className="bg-[#6b1a3a] text-white">
         <Container className="flex flex-col items-center gap-3 py-4 text-center text-xs text-white/90 sm:flex-row sm:items-center sm:justify-between sm:text-left sm:text-sm">
           <p className="m-0">
-            © {year} {siteConfig.legalName}. All Rights Reserved.
+            © <CopyrightYear /> {siteConfig.legalName}. All Rights Reserved.
           </p>
           <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-3 gap-y-2 p-0 sm:justify-end">
             <li>
@@ -139,14 +148,6 @@ export function Footer({ content }: { content: PublicContent }) {
             <li>
               <Link href="/terms/" className="hover:text-white">
                 Terms of Service
-              </Link>
-            </li>
-            <li className="text-white/40" aria-hidden="true">
-              |
-            </li>
-            <li>
-              <Link href="/admin/" className="hover:text-white">
-                Admin
               </Link>
             </li>
           </ul>

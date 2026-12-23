@@ -84,6 +84,13 @@ export function SubscribeForm({
             type="tel"
             autoComplete="tel"
           />
+          <label className="flex items-start gap-2 text-left text-xs text-brand-slate">
+            <input type="checkbox" name="smsConsent" className="mt-0.5" />
+            <span>
+              Optional: I agree to receive SMS marketing. Email newsletter signup
+              does not sign me up for text messages.
+            </span>
+          </label>
           <Button
             type="submit"
             variant="primary"
@@ -103,9 +110,34 @@ export function SubscribeForm({
             type="email"
             autoComplete="email"
           />
-          <button type="submit" className="sr-only">
-            Sign up
+          <label className="flex items-start gap-2 text-xs text-brand-slate">
+            <input type="checkbox" name="smsConsent" className="mt-0.5" />
+            <span>
+              Optional SMS consent. Newsletter email and text messages are separate.
+            </span>
+          </label>
+          <button
+            type="submit"
+            className="bg-brand-navy px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+          >
+            Subscribe
           </button>
+          <p className="text-xs leading-relaxed text-brand-slate">
+            By subscribing you agree to receive The Genesis Connection. See the{" "}
+            <a href="/privacy-policy/" className="underline">
+              privacy policy
+            </a>
+            . You can also use the{" "}
+            <a
+              href="http://eepurl.com/0H_bDkUyJx"
+              className="underline"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Mailchimp signup form
+            </a>
+            .
+          </p>
         </div>
       )}
       {state.error ? (

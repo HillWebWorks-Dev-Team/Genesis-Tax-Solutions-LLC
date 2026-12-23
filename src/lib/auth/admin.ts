@@ -42,6 +42,35 @@ export function isValidSetupCode(code: string) {
   return code.trim() === expected;
 }
 
+const ACCESS_CODE_HASH_KEY = "admin_access_code_hash";
+
+export async function isValidAdminAccessCode(code: string) {
+  const trimmed = code.trim();
+  if (!trimmed) return false;
+
+  try {
+    const stored = await prisma.siteSetting.findUnique({
+      where: { key: ACCESS_CODE_HASH_KEY },
+    });
+    if (stored?.value) {
+      return bcrypt.compare(trimmed, stored.value);
+    }
+  } catch {
+    // Fall back to the hosting access code when the database is unavailable.
+  }
+
+  return isValidSetupCode(trimmed);
+}
+
+export async function saveAdminAccessCode(code: string) {
+  const hash = await bcrypt.hash(code.trim(), 12);
+  await prisma.siteSetting.upsert({
+    where: { key: ACCESS_CODE_HASH_KEY },
+    create: { key: ACCESS_CODE_HASH_KEY, value: hash },
+    update: { value: hash },
+  });
+}
+
 export async function createAdminFromSetupCode() {
   const passwordHash = await bcrypt.hash(randomBytes(32).toString("hex"), 12);
   return prisma.adminUser.create({

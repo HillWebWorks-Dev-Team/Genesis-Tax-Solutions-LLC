@@ -1,3 +1,4 @@
+import { AppointmentActions } from "@/components/content/AppointmentActions";
 import { AppointmentInquiry } from "@/components/home/AppointmentInquiry";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
@@ -42,6 +43,13 @@ export async function Services() {
         />
 
         <ServicesCarousel services={slides} />
+        <div className="mt-8 max-w-3xl">
+          <AppointmentActions
+            squareBookingUrl={content.squareBookingUrl}
+            appointmentNote={content.appointmentNote}
+            requestHref="#appointment"
+          />
+        </div>
         <AppointmentInquiry />
       </Container>
     </section>
