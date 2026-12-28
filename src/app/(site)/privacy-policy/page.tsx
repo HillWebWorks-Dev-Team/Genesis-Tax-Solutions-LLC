@@ -59,10 +59,10 @@ export default function PrivacyPolicyPage() {
         </p>
         <h2>Ask Busta</h2>
         <p>
-          Ask Busta answers newsletter questions. Email{" "}
-          {siteConfig.newsletterEmail} is the primary way to send a question. Do
-          not include confidential documents or sensitive personal information
-          when you email the office.
+          Ask Busta answers newsletter questions. Questions sent from the Ask
+          Busta page are emailed to {siteConfig.newsletterEmail}. Do not include
+          confidential documents or sensitive personal information when you send
+          a question.
         </p>
         <h2>Contact</h2>
         <p>

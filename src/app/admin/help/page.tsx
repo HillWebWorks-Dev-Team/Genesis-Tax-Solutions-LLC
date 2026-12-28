@@ -31,9 +31,8 @@ export default function AdminHelpPage() {
         <p className="mt-2">
           Open Ask Busta to edit a monthly question, the correct answer, the
           explanation, and the IRS link. Leave the issue name unchanged so old
-          newsletter links still open the right question. Public questions go to
-          gtsnewsletter@pm.me. Use Busta memory on the same page to update what
-          the website assistant knows.
+          newsletter links still open the right question. Website questions are
+          emailed to gtsnewsletter@pm.me.
         </p>
       </section>
       <section>

@@ -405,6 +405,7 @@ export async function sendSingleRecipientNotification(input: {
   text: string;
   fromName: string;
   replyTo: string;
+  intro?: string;
 }) {
   const config = getConfig();
   if (!config) {
@@ -507,7 +508,8 @@ export async function sendSingleRecipientNotification(input: {
         html: plainTextToCampaignHtml(
           text,
           subject,
-          "Appointment request from the Genesis Tax Solutions website.",
+          input.intro?.trim() ||
+            "Appointment request from the Genesis Tax Solutions website.",
         ),
         plain_text: text,
       }),

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { AskBustaChat } from "@/components/ask-busta/AskBustaChat";
+import { AskBustaQuestionForm } from "@/components/ask-busta/AskBustaQuestionForm";
 import { PageHero } from "@/components/content/PageHero";
 import { Container } from "@/components/ui/Container";
 import { getAskBustaIssue } from "@/lib/ask-busta/store";
@@ -99,19 +99,18 @@ export default async function AskBustaPage({
               </div>
             ) : null}
 
-            <AskBustaChat />
+            <AskBustaQuestionForm />
 
             <div className="mt-10 border-t border-brand-navy/10 pt-6 text-sm text-brand-slate">
-              <h2 className="font-display text-2xl text-brand-navy">Ask a general question</h2>
-              <p className="mt-3">
-                Email{" "}
+              <p>
+                You can also email{" "}
                 <a
                   href={`mailto:${siteConfig.newsletterEmail}`}
                   className="text-brand-navy underline"
                 >
                   {siteConfig.newsletterEmail}
                 </a>
-                . Email is the primary way to send an Ask Busta question.
+                .
               </p>
               <p className="mt-3">
                 Do not send confidential documents, Social Security numbers, or
