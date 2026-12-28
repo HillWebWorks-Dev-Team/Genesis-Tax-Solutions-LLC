@@ -9,6 +9,7 @@ const routes = [
   "/about/",
   "/contact/",
   "/resources/",
+  "/newsletter/",
   "/ask-busta/",
   "/privacy-policy/",
   "/terms/",

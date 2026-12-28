@@ -285,15 +285,17 @@ export const contentFields: ContentField[] = [
     label: "External resource links",
     section: "resources",
     rows: 4,
-    defaultValue: "IRS|https://www.irs.gov/",
+    defaultValue:
+      "IRS|https://www.irs.gov/\nIRS Tax Withholding Estimator|https://apps.irs.gov/app/tax-withholding-estimator\nWhere's My Refund|https://www.irs.gov/refunds",
     hint: "One link per line, written as Label|https://example.com",
   },
   {
     key: "square_booking_url",
     label: "Square booking link",
     section: "booking",
-    defaultValue: "",
-    hint: "Leave blank until the public Square booking link is ready. Until then, clients use the appointment request form. Keep that form until Square booking is verified.",
+    defaultValue:
+      "https://book.squareup.com/appointments/50brfbsr7pcwbp/location/L7CNFS30SRTD5/services",
+    hint: "Public Square booking link. The appointment request form stays available until Square booking is verified.",
   },
   {
     key: "appointment_note",
@@ -309,7 +311,7 @@ export const contentFields: ContentField[] = [
     section: "booking",
     type: "toggle",
     defaultValue: "false",
-    hint: "Leave off until Republic Bank participation is approved and you authorize publication.",
+    hint: "Republic Bank authorized Easy Advance for January 2 through February 28, 2027. Turn this on only after the original advertisement artwork is uploaded.",
   },
   {
     key: "easy_advance_text",
@@ -318,6 +320,13 @@ export const contentFields: ContentField[] = [
     rows: 3,
     defaultValue:
       "Refund advance information will be posted here only after final approval.",
+  },
+  {
+    key: "google_analytics_id",
+    label: "Google Analytics measurement ID",
+    section: "visibility",
+    defaultValue: "",
+    hint: "Paste the GA4 measurement ID that starts with G-.",
   },
   {
     key: "google_site_verification",

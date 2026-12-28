@@ -24,7 +24,7 @@ const resourceLinks = [
   { label: "FAQs", href: "/resources/#faqs" },
   { label: "Refer & Earn", href: "/resources/#referral" },
   { label: "Ask Busta", href: "/ask-busta/" },
-  { label: "Newsletter", href: "/#newsletter" },
+  { label: "Newsletter", href: "/newsletter/" },
 ];
 
 export function Footer({ content }: { content: PublicContent }) {

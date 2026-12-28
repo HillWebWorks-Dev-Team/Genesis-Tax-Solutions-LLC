@@ -98,6 +98,37 @@ function replaceStaleAboutCopy(map: Record<string, string>) {
   };
 }
 
+const requiredResourceLinks = [
+  {
+    label: "IRS Tax Withholding Estimator",
+    href: "https://apps.irs.gov/app/tax-withholding-estimator",
+  },
+  {
+    label: "Where's My Refund",
+    href: "https://www.irs.gov/refunds",
+  },
+];
+
+function withRequiredResourceLinks(value: string) {
+  const links = value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [label, href] = line.split("|").map((part) => part.trim());
+      return { label: label || href, href: href || label };
+    })
+    .filter((link) => link.href.startsWith("http"));
+
+  for (const required of requiredResourceLinks) {
+    if (!links.some((link) => link.href === required.href)) {
+      links.push(required);
+    }
+  }
+
+  return links;
+}
+
 function publicLink(href: string) {
   if (href === "/book-appointment" || href === "/book-appointment/") {
     return "/contact/";
@@ -168,15 +199,9 @@ export async function getPublicContent(): Promise<PublicContent> {
       "newsletter_archive",
       catalogDefault("newsletter_archive"),
     ),
-    externalLinks: pick(map, "external_links", catalogDefault("external_links"))
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => {
-        const [label, href] = line.split("|").map((part) => part.trim());
-        return { label: label || href, href: href || label };
-      })
-      .filter((link) => link.href.startsWith("http")),
+    externalLinks: withRequiredResourceLinks(
+      pick(map, "external_links", catalogDefault("external_links")),
+    ),
     squareBookingUrl: pick(map, "square_booking_url", ""),
     appointmentNote: pick(
       map,

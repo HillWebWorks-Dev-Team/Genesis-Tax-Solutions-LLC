@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Analytics } from "@vercel/analytics/next";
 import { Great_Vibes, Playfair_Display, Source_Sans_3 } from "next/font/google";
+import {
+  GoogleAnalytics,
+  readGoogleAnalyticsId,
+  readGoogleSiteVerification,
+} from "@/components/analytics/GoogleAnalytics";
 import { getContentMap } from "@/lib/content/public-content";
 import { GlobalLoadingProvider } from "@/components/ui/GlobalLoading";
 import { LoadingModal } from "@/components/ui/LoadingModal";
@@ -29,7 +33,7 @@ const script = Great_Vibes({
 
 export async function generateMetadata(): Promise<Metadata> {
   const map = await getContentMap();
-  const google = map.google_site_verification?.trim();
+  const google = readGoogleSiteVerification(map.google_site_verification);
 
   return {
     ...metadata,
@@ -63,11 +67,14 @@ const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const map = await getContentMap();
+  const measurementId = readGoogleAnalyticsId(map.google_analytics_id);
+
   return (
     <html
       lang="en"
@@ -77,7 +84,7 @@ export default function RootLayout({
         <Suspense fallback={<LoadingModal label="Loading" />}>
           <GlobalLoadingProvider>{children}</GlobalLoadingProvider>
         </Suspense>
-        <Analytics />
+        <GoogleAnalytics measurementId={measurementId} />
       </body>
     </html>
   );

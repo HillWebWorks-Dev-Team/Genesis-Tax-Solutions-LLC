@@ -10,9 +10,15 @@ function pdfResponse(bytes: Buffer, fileName: string, inline: boolean) {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `${inline ? "inline" : "attachment"}; filename="${fileName.replace(/"/g, "")}"`,
-      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Cache-Control": "public, max-age=300, must-revalidate",
+      "Accept-Ranges": "bytes",
     },
   });
+}
+
+async function readStaticPdf(slug: string) {
+  const filePath = path.join(process.cwd(), "public", "forms", `${slug}.pdf`);
+  return readFile(filePath);
 }
 
 export async function GET(
@@ -37,27 +43,19 @@ export async function GET(
         return pdfResponse(
           Buffer.from(doc.fileData),
           doc.fileName || `${slug}.pdf`,
-          preview,
+          true,
         );
-      }
-    } else if (!fallback) {
-      return new NextResponse("Not found", { status: 404 });
-    } else if (preview) {
-      const session = await getSession();
-      if (!session) {
-        // Public fallback files stay downloadable.
       }
     }
   } catch {
-    if (!fallback) return new NextResponse("Not found", { status: 404 });
+    // Public fallback files stay available when the database is unreachable.
   }
 
   if (!fallback) return new NextResponse("Not found", { status: 404 });
 
   try {
-    const filePath = path.join(process.cwd(), "public", "forms", `${slug}.pdf`);
-    const bytes = await readFile(filePath);
-    return pdfResponse(bytes, `${slug}.pdf`, preview);
+    const bytes = await readStaticPdf(slug);
+    return pdfResponse(bytes, `${slug}.pdf`, true);
   } catch {
     return new NextResponse("Not found", { status: 404 });
   }

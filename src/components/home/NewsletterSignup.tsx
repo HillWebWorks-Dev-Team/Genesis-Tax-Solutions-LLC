@@ -21,6 +21,12 @@ export function NewsletterSignup() {
             Subscribe to our free monthly newsletter for tax updates, important
             deadlines, business resources, notary information and Ask Busta.
           </p>
+          <a
+            href="/newsletter/"
+            className="mt-4 inline-flex text-sm font-semibold text-brand-pink underline"
+          >
+            Open the newsletter page
+          </a>
         </div>
         <SubscribeForm className="mt-2" />
       </Container>

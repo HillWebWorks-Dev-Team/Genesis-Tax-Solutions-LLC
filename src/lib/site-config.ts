@@ -16,6 +16,7 @@ export const siteConfig = {
   textTel: "+19044237834",
   faxDisplay: "(904) 664-8180",
   email: "gtsolutions@pm.me",
+  newsletterEmail: "gtsnewsletter@pm.me",
   notifyEmail: "gtsolutions@protonmail.com",
   // Suite E301 per client brief (live site currently shows Suite 301 - pending confirmation)
   address: {
@@ -50,6 +51,7 @@ export const siteConfig = {
       ],
     },
     { label: "About", href: "/about/" },
+    { label: "Newsletter", href: "/newsletter/" },
     { label: "Contact", href: "/contact/" },
   ],
   services: [

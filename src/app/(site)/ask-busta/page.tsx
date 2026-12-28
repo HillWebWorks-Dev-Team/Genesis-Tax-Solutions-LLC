@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AskBustaChat } from "@/components/ask-busta/AskBustaChat";
 import { PageHero } from "@/components/content/PageHero";
 import { Container } from "@/components/ui/Container";
 import { getAskBustaIssue } from "@/lib/ask-busta/store";
-import { getPublicContent } from "@/lib/content/public-content";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Ask Busta",
@@ -17,7 +18,6 @@ export default async function AskBustaPage({
   searchParams: Promise<{ issue?: string; answer?: string }>;
 }) {
   const params = await searchParams;
-  const content = await getPublicContent();
   const issueKey = params.issue?.trim() || "";
   const answer = params.answer?.trim().toLowerCase() || "";
   const issue = issueKey ? await getAskBustaIssue(issueKey) : null;
@@ -99,14 +99,19 @@ export default async function AskBustaPage({
               </div>
             ) : null}
 
+            <AskBustaChat />
+
             <div className="mt-10 border-t border-brand-navy/10 pt-6 text-sm text-brand-slate">
               <h2 className="font-display text-2xl text-brand-navy">Ask a general question</h2>
               <p className="mt-3">
                 Email{" "}
-                <a href={`mailto:${content.email}`} className="text-brand-navy underline">
-                  {content.email}
-                </a>{" "}
-                or text {content.textDisplay}.
+                <a
+                  href={`mailto:${siteConfig.newsletterEmail}`}
+                  className="text-brand-navy underline"
+                >
+                  {siteConfig.newsletterEmail}
+                </a>
+                . Email is the primary way to send an Ask Busta question.
               </p>
               <p className="mt-3">
                 Do not send confidential documents, Social Security numbers, or
