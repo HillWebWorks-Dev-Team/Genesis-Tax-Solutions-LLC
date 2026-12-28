@@ -11,7 +11,13 @@ const initial: AskBustaQuestionResult = { ok: false };
 const fieldClass =
   "mt-2 w-full border border-brand-navy/15 bg-white px-3 py-2 text-sm text-brand-navy outline-none focus:border-brand-pink";
 
-export function AskBustaQuestionForm() {
+export function AskBustaQuestionForm({
+  variant = "page",
+  onSubmitted,
+}: {
+  variant?: "page" | "chat";
+  onSubmitted?: (question: string) => void;
+}) {
   const [state, formAction, pending] = useActionState(
     submitAskBustaQuestionAction,
     initial,
@@ -22,6 +28,7 @@ export function AskBustaQuestionForm() {
 
   useEffect(() => {
     if (state.ok) {
+      if (state.question) onSubmitted?.(state.question);
       setName("");
       setEmail("");
       setQuestion("");
@@ -32,17 +39,29 @@ export function AskBustaQuestionForm() {
       setEmail(state.values.email);
       setQuestion(state.values.question);
     }
-  }, [state]);
+  }, [state, onSubmitted]);
+
+  const chat = variant === "chat";
 
   return (
-    <div className="mt-8 border border-brand-navy/10 bg-brand-ivory p-5">
-      <h2 className="font-display text-2xl text-brand-navy">Ask Busta a question</h2>
-      <p className="mt-2 text-sm leading-relaxed text-brand-slate">
-        Send a general tax, notary, or office question. The office receives it by
-        email. Do not include Social Security numbers, bank details, or
-        confidential documents.
-      </p>
-      <form action={formAction} className="mt-4 space-y-3">
+    <div
+      className={
+        chat
+          ? "border-t border-brand-navy/10 bg-white p-3"
+          : "mt-8 border border-brand-navy/10 bg-brand-ivory p-5"
+      }
+    >
+      {chat ? null : (
+        <>
+          <h2 className="font-display text-2xl text-brand-navy">Ask Busta a question</h2>
+          <p className="mt-2 text-sm leading-relaxed text-brand-slate">
+            Send a general tax, notary, or office question. The office receives it by
+            email. Do not include Social Security numbers, bank details, or
+            confidential documents.
+          </p>
+        </>
+      )}
+      <form action={formAction} className={chat ? "space-y-2" : "mt-4 space-y-3"}>
         <label className="block text-sm text-brand-navy">
           Name
           <input
@@ -71,7 +90,7 @@ export function AskBustaQuestionForm() {
           <textarea
             name="question"
             required
-            rows={4}
+            rows={chat ? 3 : 4}
             maxLength={2000}
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
@@ -87,11 +106,11 @@ export function AskBustaQuestionForm() {
         </button>
       </form>
       {state.error ? (
-        <p role="alert" className="mt-4 text-sm text-red-700">
+        <p role="alert" className="mt-3 text-sm text-red-700">
           {state.error}
         </p>
       ) : null}
-      {state.message ? (
+      {state.message && !chat ? (
         <p role="status" className="mt-4 text-sm text-emerald-800">
           {state.message}
         </p>

@@ -1,3 +1,4 @@
+import { AskBustaFab } from "@/components/ask-busta/AskBustaFab";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -16,6 +17,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
       <Footer content={content} />
       <SignupPopup />
+      <AskBustaFab />
     </>
   );
 }

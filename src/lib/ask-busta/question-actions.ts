@@ -9,6 +9,7 @@ export type AskBustaQuestionResult = {
   ok: boolean;
   error?: string;
   message?: string;
+  question?: string;
   values?: {
     name: string;
     email: string;
@@ -72,6 +73,7 @@ export async function submitAskBustaQuestionAction(
     return {
       ok: true,
       message: "Your question was sent to the office. Busta will follow up by email.",
+      question,
     };
   }
 
@@ -87,6 +89,7 @@ export async function submitAskBustaQuestionAction(
     return {
       ok: true,
       message: "Your question was sent to the office. Busta will follow up by email.",
+      question,
     };
   }
 

@@ -51,7 +51,8 @@ export default async function AskBustaPage({
             {!issueKey ? (
               <p className="text-brand-slate">
                 Open the Fact or Fiction link from the current Genesis Connection
-                newsletter to see Busta&apos;s answer.
+                newsletter to see Busta&apos;s answer. You can also use the Ask
+                Busta button on any page to send a question.
               </p>
             ) : null}
             {issueKey && !issue ? (
