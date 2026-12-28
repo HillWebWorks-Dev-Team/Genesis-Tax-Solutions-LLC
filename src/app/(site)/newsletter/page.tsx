@@ -3,7 +3,11 @@ import Image from "next/image";
 import { PageHero } from "@/components/content/PageHero";
 import { SubscribeForm } from "@/components/signup/SubscribeForm";
 import { Container } from "@/components/ui/Container";
-import { getPublicContent } from "@/lib/content/public-content";
+import {
+  getAskBustaSamples,
+  listPublishedAskBustaSamples,
+} from "@/lib/ask-busta/samples";
+import { listAskBustaIssues } from "@/lib/ask-busta/store";
 
 export const metadata: Metadata = {
   title: "The Genesis Connection",
@@ -15,7 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsletterPage() {
-  const content = await getPublicContent();
+  const askBustaQuestions = listPublishedAskBustaSamples(
+    await listAskBustaIssues(),
+    await getAskBustaSamples(),
+  );
 
   return (
     <>
@@ -53,12 +60,25 @@ export default async function NewsletterPage() {
       </section>
       <section id="archive" className="bg-white py-12 sm:py-16">
         <Container className="max-w-3xl">
-          <h2 className="font-display text-3xl text-brand-navy">
-            Newsletter archive
-          </h2>
-          <p className="mt-3 whitespace-pre-line text-brand-slate">
-            {content.newsletterArchive}
-          </p>
+          <h2 className="font-display text-3xl text-brand-navy">Ask Busta</h2>
+          <div className="mt-6 space-y-6">
+            {askBustaQuestions.map((item) => (
+              <article
+                key={item.issueKey}
+                className="border border-brand-navy/10 bg-brand-ivory p-5"
+              >
+                <p className="text-sm uppercase tracking-[0.16em] text-brand-navy/50">
+                  {item.month}
+                </p>
+                <h3 className="mt-2 font-display text-2xl text-brand-navy">
+                  {item.question}
+                </h3>
+                <p className="mt-3 leading-relaxed text-brand-slate">
+                  {item.answer}
+                </p>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
     </>

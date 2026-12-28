@@ -143,23 +143,23 @@ export function AskBustaFab() {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close Ask Busta chat" : "Open Ask Busta chat"}
-        className="pointer-events-auto flex items-center gap-2 rounded-full bg-brand-navy py-1.5 pl-1.5 pr-3 text-white shadow-xl shadow-brand-navy/25 transition hover:bg-brand-navy-light"
+        className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-brand-navy py-2 pl-2 pr-4 text-white shadow-xl shadow-brand-navy/25 transition hover:bg-brand-navy-light"
       >
-        <span className="relative h-14 w-14 overflow-hidden rounded-full bg-black ring-2 ring-brand-gold">
+        <span className="relative h-16 w-16 overflow-hidden rounded-full bg-black ring-2 ring-brand-gold">
           <Image
             src="/images/busta-standalone.png"
             alt=""
-            width={112}
-            height={112}
+            width={128}
+            height={128}
             className="h-full w-full object-cover object-[center_12%]"
             priority
           />
         </span>
         <span className="pr-1 text-left">
-          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-gold">
+          <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
             Ask
           </span>
-          <span className="block font-display text-lg leading-none">Busta</span>
+          <span className="block font-display text-xl leading-none">Busta</span>
         </span>
       </button>
     </div>

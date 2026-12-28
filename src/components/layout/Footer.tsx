@@ -132,7 +132,7 @@ export function Footer({ content }: { content: PublicContent }) {
       </div>
 
       <div className="bg-[#6b1a3a] text-white">
-        <Container className="flex flex-col items-center gap-3 py-4 pb-28 text-center text-xs text-white/90 sm:flex-row sm:items-center sm:justify-between sm:pb-28 sm:text-left sm:text-sm">
+        <Container className="flex flex-col items-center gap-3 py-4 pb-32 text-center text-xs text-white/90 sm:flex-row sm:items-center sm:justify-between sm:pb-32 sm:text-left sm:text-sm">
           <p className="m-0">
             © <CopyrightYear /> {siteConfig.legalName}. All Rights Reserved.
           </p>
