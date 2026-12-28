@@ -25,7 +25,7 @@ export default async function NewsletterPage() {
         description="Subscribe to the monthly newsletter for tax updates, deadlines, business resources, notary information, and Ask Busta."
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Newsletter" },
+          { label: "Subscribe" },
         ]}
       />
       <section id="subscribe" className="bg-brand-ivory py-12 sm:py-16">

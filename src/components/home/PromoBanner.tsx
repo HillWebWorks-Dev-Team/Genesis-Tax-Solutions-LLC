@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import type { PublicContent } from "@/lib/content/public-content";
 
@@ -19,12 +18,6 @@ export function PromoBanner({ content }: { content: PublicContent }) {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80">
             {content.promoText}
           </p>
-          <Link
-            href={content.promoLinkHref}
-            className="mt-6 inline-flex bg-brand-pink px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand-pink-dark"
-          >
-            {content.promoLinkLabel}
-          </Link>
         </div>
         {content.promoImage ? (
           <div className="relative aspect-[16/10] overflow-hidden bg-white/5">

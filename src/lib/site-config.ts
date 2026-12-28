@@ -51,7 +51,7 @@ export const siteConfig = {
       ],
     },
     { label: "About", href: "/about/" },
-    { label: "Newsletter", href: "/newsletter/" },
+    { label: "Subscribe", href: "/newsletter/" },
     { label: "Contact", href: "/contact/" },
   ],
   services: [
